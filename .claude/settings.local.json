@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(mkdir:*)",
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Read(//root/.config/**)",
+      "Read(//root/**)",
+      "Read(//usr/**)",
+      "Read(//opt/**)",
+      "Read(//home/song/**)",
+      "Bash(npx playwright install:*)",
+      "Bash(npx playwright test:*)",
+      "mcp__playwright__browser_navigate",
+      "Bash(pkill:*)",
+      "Bash(node:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

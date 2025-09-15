@@ -1,0 +1,392 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+---
+
+<Layout title="Pose Sketch Converter - AI Powered">
+  <Navbar />
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 gradient-bg opacity-10"></div>
+
+    <!-- Floating Elements -->
+    <div class="absolute top-20 left-20 w-20 h-20 bg-purple-300 rounded-full opacity-20 animate-float"></div>
+    <div class="absolute bottom-20 right-20 w-32 h-32 bg-blue-300 rounded-full opacity-20 animate-float" style="animation-delay: 1s;"></div>
+    <div class="absolute top-40 right-40 w-16 h-16 bg-pink-300 rounded-full opacity-20 animate-float" style="animation-delay: 2s;"></div>
+
+    <div class="relative z-10 text-center px-4">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent">
+          PoseSketch AI
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-2xl mx-auto">
+          使用AI技术将任何图片转换为多种姿态草图，释放你的创意潜力
+        </p>
+
+        <!-- Feature Pills -->
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+          <span class="px-6 py-3 bg-purple-100 text-purple-700 rounded-full font-semibold flex items-center">
+            <i class="fas fa-bolt mr-2"></i>快速转换
+          </span>
+          <span class="px-6 py-3 bg-blue-100 text-blue-700 rounded-full font-semibold flex items-center">
+            <i class="fas fa-magic mr-2"></i>AI驱动
+          </span>
+          <span class="px-6 py-3 bg-pink-100 text-pink-700 rounded-full font-semibold flex items-center">
+            <i class="fas fa-palette mr-2"></i>多种风格
+          </span>
+        </div>
+
+        <!-- CTA Button -->
+        <button class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+          <i class="fas fa-rocket mr-2"></i>立即开始创作
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-gray-400 animate-bounce">
+      <i class="fas fa-chevron-down text-2xl"></i>
+    </div>
+  </section>
+
+      <!-- File Upload Section -->
+  <section class="py-20 bg-gradient-to-br from-purple-50 to-blue-50">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+          上传你的图片
+        </h2>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+          支持多种格式，AI 将为你的图片生成多种姿态草图
+        </p>
+      </div>
+
+      <div class="relative">
+        <!-- Upload Area -->
+        <div id="uploadArea" class="bg-white rounded-2xl shadow-xl p-12 border-4 border-dashed border-purple-200 hover:border-purple-400 transition-all duration-300 cursor-pointer transform hover:scale-105 card-hover">
+          <div class="text-center">
+            <!-- Upload Icon -->
+            <div class="w-24 h-24 bg-gradient-to-br from-purple-100 to-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 animate-float">
+              <i class="fas fa-cloud-upload-alt text-4xl text-purple-600"></i>
+            </div>
+
+            <!-- Upload Text -->
+            <h3 class="text-2xl font-semibold mb-4 text-gray-800">拖拽文件到此处</h3>
+            <p class="text-lg text-gray-600 mb-6">或点击选择文件</p>
+
+            <!-- Supported Formats -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+              <span class="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">
+                <i class="fas fa-image mr-2"></i>JPG
+              </span>
+              <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
+                <i class="fas fa-image mr-2"></i>PNG
+              </span>
+              <span class="px-4 py-2 bg-pink-100 text-pink-700 rounded-full text-sm font-medium">
+                <i class="fas fa-image mr-2"></i>WebP
+              </span>
+            </div>
+
+            <!-- File Size Info -->
+            <p class="text-sm text-gray-500">
+              <i class="fas fa-info-circle mr-2"></i>最大文件大小: 10MB
+            </p>
+
+            <input type="file" class="hidden" accept="image/*" id="fileInput">
+          </div>
+        </div>
+
+        <!-- Preview Area (Hidden by default) -->
+        <div id="previewArea" class="hidden mt-8 bg-white rounded-2xl shadow-xl p-8">
+          <div class="flex flex-col md:flex-row gap-8">
+            <!-- Original Image -->
+            <div class="flex-1">
+              <h4 class="text-lg font-semibold mb-4 text-gray-800">
+                <i class="fas fa-image mr-2 text-purple-600"></i>原始图片
+              </h4>
+              <div class="bg-gray-100 rounded-lg overflow-hidden">
+                <img id="previewImage" class="w-full h-64 object-cover" alt="Preview">
+              </div>
+            </div>
+
+            <!-- Pose Selection -->
+            <div class="flex-1">
+              <h4 class="text-lg font-semibold mb-4 text-gray-800">
+                <i class="fas fa-magic mr-2 text-blue-600"></i>选择姿态
+              </h4>
+              <select id="poseSelect" class="w-full p-4 border-2 border-gray-200 rounded-lg focus:border-purple-400 focus:outline-none transition-colors">
+                <option value="">选择姿态类型...</option>
+                <option value="standing">站立姿势</option>
+                <option value="sitting">坐姿</option>
+                <option value="running">跑步姿势</option>
+                <option value="jumping">跳跃姿势</option>
+                <option value="dancing">舞蹈姿势</option>
+                <option value="fighting">格斗姿势</option>
+              </select>
+
+              <!-- Generate Button -->
+              <button id="generateBtn" class="w-full mt-6 bg-gradient-to-r from-purple-600 to-blue-600 text-white py-4 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                <i class="fas fa-wand-magic-sparkles mr-2"></i>开始生成
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+      <!-- Features Section -->
+  <section class="py-20 bg-gradient-to-br from-purple-50 to-blue-50">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+          为什么选择 PoseSketch AI？
+        </h2>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+          专业的 AI 图像处理技术，为你的创作提供无限可能
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center group">
+          <div class="w-20 h-20 bg-gradient-to-br from-purple-100 to-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i class="fas fa-bolt text-3xl text-purple-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-gray-800">快速转换</h3>
+          <p class="text-gray-600">几秒钟内完成图像处理，高效快捷</p>
+        </div>
+
+        <div class="text-center group">
+          <div class="w-20 h-20 bg-gradient-to-br from-pink-100 to-rose-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i class="fas fa-brain text-3xl text-pink-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-gray-800">AI 智能识别</h3>
+          <p class="text-gray-600">先进的 AI 算法，精准识别人体姿态</p>
+        </div>
+
+        <div class="text-center group">
+          <div class="w-20 h-20 bg-gradient-to-br from-green-100 to-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i class="fas fa-palette text-3xl text-green-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-gray-800">多种风格</h3>
+          <p class="text-gray-600">丰富的艺术风格，满足不同创作需求</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-gradient-to-r from-purple-600 to-blue-600 text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-4xl font-bold mb-6">准备开始创作了吗？</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+        立即注册，获得 10 积分开始体验 AI 创作的乐趣
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/login" class="bg-white text-purple-600 px-8 py-4 rounded-full text-lg font-semibold hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+          <i class="fas fa-rocket mr-2"></i>立即开始
+        </a>
+        <button class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-purple-600 transition-all duration-300">
+          <i class="fas fa-play-circle mr-2"></i>查看演示
+        </button>
+      </div>
+    </div>
+  </section>
+
+      </main>
+
+  <script>
+    // Modern file upload handling
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const previewArea = document.getElementById('previewArea');
+    const previewImage = document.getElementById('previewImage');
+    const generateBtn = document.getElementById('generateBtn');
+    const mainGenerateBtn = document.getElementById('mainGenerateBtn');
+    const poseSelect = document.getElementById('poseSelect');
+
+    // Show notification function
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `fixed top-20 right-4 z-50 px-6 py-4 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 ${
+        type === 'success' ? 'bg-green-500 text-white' :
+        type === 'error' ? 'bg-red-500 text-white' :
+        'bg-blue-500 text-white'
+      }`;
+      notification.innerHTML = `
+        <div class="flex items-center">
+          <i class="fas ${
+            type === 'success' ? 'fa-check-circle' :
+            type === 'error' ? 'fa-exclamation-circle' :
+            'fa-info-circle'
+          } mr-3"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      document.body.appendChild(notification);
+
+      setTimeout(() => {
+        notification.classList.remove('translate-x-full');
+      }, 100);
+
+      setTimeout(() => {
+        notification.classList.add('translate-x-full');
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 300);
+      }, 3000);
+    }
+
+    // Upload area interactions
+    uploadArea.addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('border-purple-400', 'bg-purple-50', 'scale-105');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('border-purple-400', 'bg-purple-50', 'scale-105');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('border-purple-400', 'bg-purple-50', 'scale-105');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        handleFileSelect(files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        handleFileSelect(e.target.files[0]);
+      }
+    });
+
+    function handleFileSelect(file) {
+      if (file.type.startsWith('image/')) {
+        if (file.size > 10 * 1024 * 1024) {
+          showNotification('文件大小不能超过 10MB', 'error');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          previewImage.src = e.target.result;
+          uploadArea.classList.add('hidden');
+          previewArea.classList.remove('hidden');
+          showNotification('图片上传成功！', 'success');
+        };
+        reader.readAsDataURL(file);
+      } else {
+        showNotification('请选择图片文件', 'error');
+      }
+    }
+
+    // Generate button interactions
+    if (generateBtn) {
+      generateBtn.addEventListener('click', () => {
+        const selectedPose = poseSelect.value;
+        if (!selectedPose) {
+          showNotification('请选择姿态类型', 'error');
+          return;
+        }
+
+        generateBtn.innerHTML = `
+          <i class="fas fa-spinner fa-spin mr-2"></i>生成中...
+        `;
+        generateBtn.disabled = true;
+
+        // Simulate generation process
+        setTimeout(() => {
+          generateBtn.innerHTML = `
+            <i class="fas fa-check mr-2"></i>生成完成
+          `;
+          showNotification('姿态草图生成成功！', 'success');
+
+          setTimeout(() => {
+            generateBtn.innerHTML = `
+              <i class="fas fa-wand-magic-sparkles mr-2"></i>开始生成
+            `;
+            generateBtn.disabled = false;
+          }, 2000);
+        }, 2000);
+      });
+    }
+
+    // Main generate button (CTA)
+    if (mainGenerateBtn) {
+      mainGenerateBtn.addEventListener('click', () => {
+        document.querySelector('#uploadArea').scrollIntoView({
+          behavior: 'smooth'
+        });
+        setTimeout(() => {
+          uploadArea.classList.add('animate-pulse');
+          setTimeout(() => {
+            uploadArea.classList.remove('animate-pulse');
+          }, 2000);
+        }, 500);
+      });
+    }
+
+    // Smooth scroll for CTA button
+    document.addEventListener('DOMContentLoaded', () => {
+      // Add smooth scrolling to all links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // Add scroll animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-fade-in');
+          }
+        });
+      }, observerOptions);
+
+      // Observe all sections
+      document.querySelectorAll('section').forEach(section => {
+        observer.observe(section);
+      });
+    });
+
+    // Add fade-in animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-fade-in {
+        animation: fade-in 0.6s ease-out forwards;
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</Layout>
